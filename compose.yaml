@@ -1,0 +1,34 @@
+services:
+  zeus-os:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${ZEUS_PUBLISH_PORT:-3001}:3001"
+    environment:
+      NODE_ENV: production
+      API_HOST: 0.0.0.0
+      API_PORT: 3001
+      ZEUS_DATA_FILE: /data/data.json
+      ZEUS_DEFAULT_LAT: ${ZEUS_DEFAULT_LAT:-}
+      ZEUS_DEFAULT_LON: ${ZEUS_DEFAULT_LON:-}
+      ZEUS_OPERATOR_TOKEN: "${ZEUS_OPERATOR_TOKEN:-}"
+      ZEUS_DRIVER_TOKENS: "${ZEUS_DRIVER_TOKENS:-}"
+      ZEUS_CONTACT_EMAIL: ${ZEUS_CONTACT_EMAIL:-}
+      NLR_API_KEY: ${NLR_API_KEY:-}
+      OCM_API_KEY: ${OCM_API_KEY:-}
+      OVERPASS_API_URL: ${OVERPASS_API_URL:-}
+      OCPI_API_URL: ${OCPI_API_URL:-}
+      OCPI_TOKEN: ${OCPI_TOKEN:-}
+      OCPI_COUNTRY_CODE: ${OCPI_COUNTRY_CODE:-}
+      OCPI_PARTY_ID: ${OCPI_PARTY_ID:-}
+      OCPI_PROVIDER_NAME: ${OCPI_PROVIDER_NAME:-}
+      TOMTOM_API_KEY: "${TOMTOM_API_KEY:-}"
+      MAPTILER_API_KEY: "${MAPTILER_API_KEY:-}"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      UPI_VPA: ${UPI_VPA:-}
+    volumes:
+      - zeus-data:/data
+
+volumes:
+  zeus-data:

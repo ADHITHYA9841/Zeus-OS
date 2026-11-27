@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.git/
+*.log
+*.tsbuildinfo
+server/data.json
+server/data-*.json
+npm-debug.log*
+coverage/
+.DS_Store
+Thumbs.db
